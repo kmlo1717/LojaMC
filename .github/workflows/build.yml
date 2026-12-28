@@ -11,21 +11,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - name: Extrair projeto
+        run: unzip -q LojaGUI-projeto.zip -d projeto
+
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '25'
-          cache: maven
 
-      - name: Extrair e compilar
+      - name: Compilar
         run: |
-          unzip -q LojaGUI-projeto.zip -d projeto
           POM=$(find projeto -name pom.xml -print -quit)
-          test -n "$POM"
           cd "$(dirname "$POM")"
           mvn -B clean package
           mkdir -p "$GITHUB_WORKSPACE/saida"
-          find target -maxdepth 1 -name '*.jar' ! -name '*-sources.jar' -exec cp {} "$GITHUB_WORKSPACE/saida/LojaGUI.jar" \;
+          cp target/*.jar "$GITHUB_WORKSPACE/saida/LojaGUI.jar"
 
       - uses: actions/upload-artifact@v4
         with:
