@@ -2,7 +2,7 @@ name: Compilar LojaMC
 
 on:
   push:
-    branches: [principal]
+    branches: [main]
   workflow_dispatch:
 
 jobs:
